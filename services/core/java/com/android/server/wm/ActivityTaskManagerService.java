@@ -936,19 +936,23 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
     }
 
     public void retrieveSettings(ContentResolver resolver) {
-        final boolean freeformWindowManagement = true // HiruOS: freeform sempre ligado
-                || mContext.getPackageManager().hasSystemFeature(FEATURE_FREEFORM_WINDOW_MANAGEMENT)
-                        || Settings.Global.getInt(
-                        resolver, DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT, 0) != 0;
+        final boolean freeformWindowManagement = true; // HiruOS: freeform sempre ligado
+        // HiruOS: o Recents (Launcher3) so mostra a opcao de janela livre se
+        // este setting global estiver ligado; forca a cada boot, sem depender
+        // de migracao do SystemUI nem de dirty flash com setting antigo.
+        if (Settings.Global.getInt(
+                resolver, DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT, 0) == 0) {
+            Settings.Global.putInt(
+                    resolver, DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT, 1);
+        }
 
-        final boolean supportsMultiWindow = ActivityTaskManager.supportsMultiWindow(mContext);
+        final boolean supportsMultiWindow = true; // HiruOS: multi-window sempre ligado
         final boolean supportsPictureInPicture = supportsMultiWindow &&
                 mContext.getPackageManager().hasSystemFeature(FEATURE_PICTURE_IN_PICTURE);
         final boolean supportsExpandedPictureInPicture =
                 supportsPictureInPicture && mContext.getPackageManager().hasSystemFeature(
                         FEATURE_EXPANDED_PICTURE_IN_PICTURE);
-        final boolean supportsSplitScreenMultiWindow =
-                ActivityTaskManager.supportsSplitScreenMultiWindow(mContext);
+        final boolean supportsSplitScreenMultiWindow = true; // HiruOS: tela dividida sempre ligada
         final boolean supportsMultiDisplay = mContext.getPackageManager()
                 .hasSystemFeature(FEATURE_ACTIVITIES_ON_SECONDARY_DISPLAYS);
         final boolean forceRtl = Settings.Global.getInt(resolver, DEVELOPMENT_FORCE_RTL, 0) != 0;

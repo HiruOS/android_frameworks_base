@@ -125,14 +125,14 @@ constructor(
             // padrao, uma vez so. A feature ja e declarada nas permissions
             // (product + system); isto cobre dirty flash onde o setting
             // global ainda nao existe. Vale apos reiniciar.
-            if (Settings.System.getInt(resolver, "hiruos_freeform_migrated_v20", 0) != 1) {
-                Settings.System.putInt(resolver, "hiruos_freeform_migrated_v20", 1)
-                Settings.Global.putInt(
-                    resolver,
-                    Settings.Global.DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT,
-                    1
-                )
-            }
+            // Sem trava de flag: escreve sempre. A flag-first anterior podia
+            // marcar migrado sem o setting global ter sido gravado.
+            Settings.Global.putInt(
+                resolver,
+                Settings.Global.DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT,
+                1
+            )
+            Settings.System.putInt(resolver, "hiruos_freeform_migrated_v21", 1)
             // HiruOS 1.3: padrao OneUI na barra de navegacao e formato Samsung
             // nos icones, uma vez so (depois vale a escolha no seletor).
             if (Settings.System.getInt(resolver, "hiruos_overlay_migrated_v14", 0) != 1) {

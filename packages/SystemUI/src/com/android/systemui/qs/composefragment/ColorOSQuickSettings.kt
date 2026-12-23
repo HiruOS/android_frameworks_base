@@ -123,6 +123,8 @@ import com.android.systemui.qs.panels.ui.compose.infinitegrid.LocalColorOSTileSi
 import com.android.systemui.qs.panels.ui.compose.infinitegrid.colorOSIconRowGap
 import com.android.systemui.qs.panels.ui.compose.infinitegrid.rememberQSTileLabelHide
 import com.android.systemui.qs.panels.ui.viewmodel.TileViewModel
+import com.android.systemui.qs.panels.ui.compose.infinitegrid.liquidRim
+import com.android.systemui.qs.shared.style.liquidGlassOn
 import com.android.systemui.qs.shared.ui.QuickSettings
 import com.android.systemui.res.R
 import kotlin.math.abs
@@ -549,9 +551,11 @@ internal fun colorOSGlass(blurred: Boolean): ColorOSGlass {
  * with a rim.
  */
 @Composable
-private fun Modifier.glassSurface(glass: ColorOSGlass, shape: Shape): Modifier =
-    if (glass.blurred) {
-        this.clip(shape).colorOSGlassBlur(shape, glass.material)
+private fun Modifier.glassSurface(glass: ColorOSGlass, shape: Shape): Modifier {
+    // HiruOS 1.8: the module Liquid Glass (lit rim, glow and sheen) over the ColorOS glass.
+    val liquid = if (liquidGlassOn) Modifier.liquidRim(shape, sheen = true) else Modifier
+    return if (glass.blurred) {
+        this.clip(shape).colorOSGlassBlur(shape, glass.material).then(liquid)
     } else {
         // Without blur the light panel has no glass behind it to catch the light, so its glass
         // gets the white rim and the light along the top of the light panel of MiraCLO.
@@ -562,7 +566,9 @@ private fun Modifier.glassSurface(glass: ColorOSGlass, shape: Shape): Modifier =
                 else Modifier.background(ColorOSLightGlassHighlight, shape)
             )
             .border(1.dp, colorOSTileRim(), shape)
+            .then(liquid)
     }
+}
 
 /**
  * "My Devices" of ColorOS 17: a glass pill with a bubble that holds the orbit glyph, which opens

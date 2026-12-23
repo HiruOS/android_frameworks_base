@@ -281,7 +281,7 @@ object ShadeColors {
     /** The ColorOS panel with the Shade part of the COS experience, which draws its glass. */
     private fun isColorOSPanel(context: Context): Boolean =
         Settings.System.getIntForUser(
-            context.contentResolver, Settings.System.QS_PANEL_STYLE, 0, UserHandle.USER_CURRENT
+            context.contentResolver, Settings.System.QS_PANEL_STYLE, QS_PANEL_STYLE_COLOROS, UserHandle.USER_CURRENT
         ) == QS_PANEL_STYLE_COLOROS && CosFeatures.isOn(context, CosFeature.Shade)
 
     private fun invalidateStyle() {

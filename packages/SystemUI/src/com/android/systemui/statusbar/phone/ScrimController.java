@@ -1858,7 +1858,7 @@ public class ScrimController implements ViewTreeObserver.OnPreDrawListener, Dump
     private boolean isColorOSBackdrop() {
         return Flags.notificationShadeBlur() && isShadeBlurCurrentlySupported()
                 && Settings.System.getIntForUser(mContext.getContentResolver(),
-                        Settings.System.QS_PANEL_STYLE, 0, UserHandle.USER_CURRENT)
+                        Settings.System.QS_PANEL_STYLE, QS_PANEL_STYLE_COLOROS, UserHandle.USER_CURRENT)
                         == QS_PANEL_STYLE_COLOROS
                 && CosFeatures.isOn(mContext, CosFeature.Shade);
     }

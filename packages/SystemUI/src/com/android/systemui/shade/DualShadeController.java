@@ -42,6 +42,11 @@ import javax.inject.Inject;
 /**
  * Splits the unlocked shade into a notifications panel and a quick settings panel, opened from
  * either side of the status bar and switched with a horizontal swipe.
+ *
+ * <p>HiruOS: the split shade is the default panel, notifications on one side and the control
+ * center on the other. It is on unless {@link Settings.System#QS_DUAL_SHADE} was explicitly set
+ * to 0, so a fresh install (or a dirty flash that never touched the setting) gets the split
+ * panel with no setup, and the Evolver shade-layout choice still turns it off.
  */
 @SysUISingleton
 public class DualShadeController implements TunerService.Tunable, Dumpable {
@@ -111,7 +116,7 @@ public class DualShadeController implements TunerService.Tunable, Dumpable {
     public void onTuningChanged(String key, String newValue) {
         if (DUAL_SHADE.equals(key)) {
             boolean wasActive = isActive();
-            mEnabled = TunerService.parseIntegerSwitch(newValue, false);
+            mEnabled = TunerService.parseIntegerSwitch(newValue, true);
             onActiveMaybeChanged(wasActive);
         } else if (QS_SWIPE_AREA.equals(key)) {
             mQsSwipeArea = clampSwipeArea(TunerService.parseInteger(newValue, mDefaultQsSwipeArea));

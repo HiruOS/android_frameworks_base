@@ -6,6 +6,7 @@
 package com.android.systemui.qs.panels.data.repository
 
 import android.content.Context
+import android.content.om.OverlayManager
 import android.os.UserHandle
 import android.provider.Settings
 import com.android.systemui.dagger.SysUISingleton
@@ -52,13 +53,13 @@ constructor(
     /** The selected [QsPanelStyle]. */
     val style: StateFlow<QsPanelStyle> =
         systemSettings
-            .intSetting(Settings.System.QS_PANEL_STYLE, 0)
+            .intSetting(Settings.System.QS_PANEL_STYLE, QsPanelStyle.COLOROS.value)
             .map { QsPanelStyle.of(it) }
             .distinctUntilChanged()
             .stateIn(
                 scope,
                 SharingStarted.Eagerly,
-                QsPanelStyle.of(readInt(Settings.System.QS_PANEL_STYLE, 0)),
+                QsPanelStyle.of(readInt(Settings.System.QS_PANEL_STYLE, QsPanelStyle.COLOROS.value)),
             )
 
     /** The look of the Remix panel style, a [QsStyle]. */
@@ -100,6 +101,61 @@ constructor(
             )
 
     init {
+        // HiruOS 1.7: factory default is the ColorOS panel (already in the
+        // selector), split shade, Liquid Glass and Dynamic Island on.
+        // Migrate once so a persisted style from an older build (incl. the
+        // removed iOS panel, value 8) cannot win.
+        try {
+            val resolver = context.contentResolver
+            if (Settings.System.getInt(resolver, "hiruos_qs_migrated_v17", 0) != 1) {
+                Settings.System.putInt(resolver, "hiruos_qs_migrated_v17", 1)
+                Settings.System.putInt(
+                    resolver, Settings.System.QS_PANEL_STYLE, QsPanelStyle.COLOROS.value
+                )
+                Settings.System.putInt(resolver, Settings.System.QS_DUAL_SHADE, 1)
+                Settings.Secure.putInt(resolver, Settings.Secure.DUAL_SHADE, 1)
+                Settings.Secure.putInt(resolver, "liquid_glass", 1)
+                Settings.Secure.putInt(resolver, "liquid_glass_slider_style", 1)
+                Settings.Secure.putInt(resolver, "qs_blur_enabled", 1)
+                Settings.System.putInt(
+                    resolver, Settings.System.STATUS_BAR_SHOW_DYNAMIC_ISLAND, 1
+                )
+            }
+            // HiruOS 1.9: janelas de forma livre (freeform) ligadas por
+            // padrao, uma vez so. A feature ja e declarada nas permissions
+            // (product + system); isto cobre dirty flash onde o setting
+            // global ainda nao existe. Vale apos reiniciar.
+            if (Settings.System.getInt(resolver, "hiruos_freeform_migrated_v20", 0) != 1) {
+                Settings.System.putInt(resolver, "hiruos_freeform_migrated_v20", 1)
+                Settings.Global.putInt(
+                    resolver,
+                    Settings.Global.DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT,
+                    1
+                )
+            }
+            // HiruOS 1.3: padrao OneUI na barra de navegacao e formato Samsung
+            // nos icones, uma vez so (depois vale a escolha no seletor).
+            if (Settings.System.getInt(resolver, "hiruos_overlay_migrated_v14", 0) != 1) {
+                Settings.System.putInt(resolver, "hiruos_overlay_migrated_v14", 1)
+                val om = context.getSystemService(OverlayManager::class.java)
+                // Only touch an overlay that exists and is not already on:
+                // re-enabling fires a config change that restarts SystemUI.
+                for (pkg in listOf(
+                    "com.android.system.navbar.oneui",
+                    "com.android.theme.icon.samsung",
+                )) {
+                    try {
+                        val info = om?.getOverlayInfo(pkg, UserHandle.SYSTEM)
+                        if (info != null && !info.isEnabled) {
+                            om.setEnabledExclusiveInCategory(pkg, UserHandle.SYSTEM)
+                        }
+                    } catch (e: Exception) {
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            // Defaults in the flows above still apply.
+        }
         scope.launch {
             systemSettings.stringSetting(QsTweaksCodec.SETTING).collect { saved ->
                 // An unsaved edit is newer than what the setting holds.

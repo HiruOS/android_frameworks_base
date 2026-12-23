@@ -147,6 +147,7 @@ import com.android.systemui.qs.panels.ui.compose.infinitegrid.CommonTileDefaults
 import com.android.systemui.qs.panels.ui.compose.infinitegrid.CommonTileDefaults.TileLabelBlurWidth
 import com.android.systemui.qs.panels.ui.compose.infinitegrid.CommonTileDefaults.longPressLabelSettings
 import com.android.systemui.qs.panels.ui.viewmodel.AccessibilityUiState
+import com.android.systemui.qs.shared.style.liquidGlassOn
 import com.android.systemui.qs.ui.compose.borderOnFocus
 import com.android.systemui.res.R
 import kotlin.math.abs
@@ -314,6 +315,14 @@ fun ClassicTileContent(
                 .then(
                     if (rim != null && !isNoBackground) {
                         Modifier.cosSpotLight(iconShape, CosSpotLightSmall)
+                    } else {
+                        Modifier
+                    }
+                )
+                .then(
+                    // HiruOS 1.8: module Liquid Glass over the round ColorOS tile glass.
+                    if (rim != null && !isNoBackground && liquidGlassOn) {
+                        Modifier.liquidRim(iconShape, sheen = true)
                     } else {
                         Modifier
                     }

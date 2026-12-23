@@ -160,7 +160,7 @@ object LiquidGlass {
                         // Glass without the shade blur under it reads as broken tiles and a
                         // dark header on a light panel, so it follows the shade blur toggle.
                         val read = {
-                            Settings.Secure.getIntForUser(resolver, SETTING, 0, UserHandle.USER_CURRENT) !=
+                            Settings.Secure.getIntForUser(resolver, SETTING, 1, UserHandle.USER_CURRENT) !=
                                 0 &&
                                 com.android.systemui.shade.ShadeBlur.isOn(
                                     context.applicationContext

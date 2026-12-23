@@ -151,6 +151,7 @@ public class NotificationBackgroundView extends View implements Dumpable,
             if (!NotificationAddXOnHoverToDismiss.isEnabled()) {
                 if (mBackgroundBlurDrawable != null) {
                     drawBlur(canvas, null);
+                    drawGlassRim(canvas, mBlurBounds);
                 } else {
                     draw(canvas, mBackground);
                     drawGlassRim(canvas, mBackground != null ? mBackground.getBounds() : null);
@@ -210,10 +211,12 @@ public class NotificationBackgroundView extends View implements Dumpable,
 
     private final RectF mGlassBounds = new RectF();
 
-    /** Strokes the Liquid Glass rim around a card. Not drawn on a card with a ColorOS material. */
+    /**
+     * Strokes the Liquid Glass rim and glow around a card. HiruOS 1.8: also over the ColorOS
+     * material, so notification cards keep the module glass on the ColorOS panel too.
+     */
     private void drawGlassRim(Canvas canvas, @Nullable Rect bounds) {
-        if (bounds == null || bounds.isEmpty() || !LiquidGlassShade.ownsShade(getContext())
-                || (mCosMaterial != 0 && mBackgroundBlurDrawable != null)) {
+        if (bounds == null || bounds.isEmpty() || !LiquidGlass.isEnabled(getContext())) {
             return;
         }
         mGlassBounds.set(bounds);

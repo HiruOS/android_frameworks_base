@@ -936,8 +936,8 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
     }
 
     public void retrieveSettings(ContentResolver resolver) {
-        final boolean freeformWindowManagement =
-                mContext.getPackageManager().hasSystemFeature(FEATURE_FREEFORM_WINDOW_MANAGEMENT)
+        final boolean freeformWindowManagement = true // HiruOS: freeform sempre ligado
+                || mContext.getPackageManager().hasSystemFeature(FEATURE_FREEFORM_WINDOW_MANAGEMENT)
                         || Settings.Global.getInt(
                         resolver, DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT, 0) != 0;
 

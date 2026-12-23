@@ -1098,7 +1098,8 @@ public class WindowManagerService extends IWindowManager.Stub
 
         void updateFreeformWindowManagement() {
             ContentResolver resolver = mContext.getContentResolver();
-            final boolean freeformWindowManagement = mContext.getPackageManager().hasSystemFeature(
+            final boolean freeformWindowManagement = true // HiruOS: freeform sempre ligado
+                    || mContext.getPackageManager().hasSystemFeature(
                     FEATURE_FREEFORM_WINDOW_MANAGEMENT) || Settings.Global.getInt(
                     resolver, DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT, 0) != 0;
 

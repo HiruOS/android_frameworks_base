@@ -145,6 +145,7 @@ import com.android.systemui.qs.panels.ui.viewmodel.toUiState
 import com.android.systemui.qs.pipeline.shared.TileSpec
 import com.android.systemui.qs.tileimpl.QSTileImpl
 import com.android.systemui.qs.ui.composable.QuickSettingsShade
+import com.android.systemui.qs.shared.style.liquidGlassOn
 import com.android.systemui.qs.ui.compose.borderOnFocus
 import com.android.systemui.res.R
 import kotlinx.coroutines.CoroutineScope
@@ -441,6 +442,14 @@ fun ContentScope.Tile(
                         .then(
                             if (colorOSStyle && !classicStyle) {
                                 Modifier.cosSpotLight(tileShape, CosSpotLightMedium)
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .then(
+                            // HiruOS 1.8: module Liquid Glass over the ColorOS tile glass.
+                            if (colorOSStyle && !classicStyle && liquidGlassOn) {
+                                Modifier.liquidRim(tileShape, sheen = true)
                             } else {
                                 Modifier
                             }
@@ -1034,7 +1043,7 @@ private fun rememberObservedQsPanelStyle(): QsPanelStyle {
         return try {
             QsPanelStyle.of(
                 Settings.System.getIntForUser(
-                    contentResolver, Settings.System.QS_PANEL_STYLE, 0,
+                    contentResolver, Settings.System.QS_PANEL_STYLE, QsPanelStyle.COLOROS.value,
                     UserHandle.USER_CURRENT
                 )
             )

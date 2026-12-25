@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.android.carrierdefaultapp">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -35,7 +35,7 @@
         android:directBootAware="true"
         android:usesCleartextTraffic="true"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:icon="@mipmap/ic_launcher_android">
+        android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
         <receiver android:name="com.android.carrierdefaultapp.CarrierDefaultBroadcastReceiver"
             android:exported="true">
             <intent-filter>

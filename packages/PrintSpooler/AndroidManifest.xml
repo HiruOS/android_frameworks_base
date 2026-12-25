@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.android.printspooler">
 
     <!-- Allows an application to call APIs that give it access to all print jobs
@@ -45,8 +45,8 @@
     <application
         android:allowClearUserData="true"
         android:label="@string/app_label"
-        android:icon="@drawable/ic_app_icon"
-        android:supportsRtl="true">
+        android:icon="@mipmap/hiru_ic_launcher"
+        android:supportsRtl="true" tools:replace="android:icon">
 
         <service
             android:name=".model.PrintSpoolerService"

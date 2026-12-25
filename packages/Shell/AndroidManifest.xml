@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
         package="com.android.shell"
         coreApp="true"
         updatableSystem="false"
@@ -1164,7 +1164,7 @@
         android:label="@string/app_label"
         android:theme="@android:style/Theme.DeviceDefault.DayNight"
         android:defaultToDeviceProtectedStorage="true"
-        android:directBootAware="true">
+        android:directBootAware="true" android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
 
         <provider
             android:name="androidx.core.content.FileProvider"

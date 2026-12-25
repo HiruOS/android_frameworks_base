@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.android.wallpaperbackup" >
 
     <uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL" />
@@ -36,7 +36,7 @@
                  android:backupInForeground="true"
                  android:backupAgent=".WallpaperBackupAgent"
                  android:restoreAnyVersion="true"
-                 android:fullBackupOnly="true" >
+                 android:fullBackupOnly="true" android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
     <property android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE" android:value="false"/>
     </application>
 </manifest>

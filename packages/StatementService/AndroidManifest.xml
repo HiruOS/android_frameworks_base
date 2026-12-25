@@ -34,8 +34,7 @@
     <application
         android:label="@string/service_name"
         android:allowBackup="false"
-        android:name=".StatementServiceApplication"
-        >
+        android:name=".StatementServiceApplication" android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
 
         <receiver
             android:name=".domain.BootCompletedReceiver"

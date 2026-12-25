@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.android.backupconfirm" >
 
     <uses-permission android:name="android.permission.BACKUP" />
@@ -25,7 +25,7 @@
 
     <application android:allowClearUserData="false"
                  android:allowBackup="false"
-                 android:permission="android.permission.CONFIRM_FULL_BACKUP" >
+                 android:permission="android.permission.CONFIRM_FULL_BACKUP" android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
 
         <activity android:name=".BackupRestoreConfirmation"
                   android:title=""

@@ -17,7 +17,7 @@
  * limitations under the License.
  */
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
         package="com.android.smspush">
 
     <permission android:name="com.android.smspush.WAPPUSH_MANAGER_BIND"
@@ -28,7 +28,7 @@
     <original-package android:name="com.android.smspush" />
     <application
         android:allowClearUserData="false"
-        android:directBootAware="true">
+        android:directBootAware="true" android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
         <service android:name=".WapPushManager"
             android:permission="com.android.smspush.WAPPUSH_MANAGER_BIND"
             android:exported="true">

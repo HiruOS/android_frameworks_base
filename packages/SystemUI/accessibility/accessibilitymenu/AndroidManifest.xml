@@ -25,7 +25,7 @@
         android:supportsRtl="true"
         android:allowBackup="true"
         android:label="@string/accessibility_menu_service_name"
-        android:restoreAnyVersion="true">
+        android:restoreAnyVersion="true" android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
 
         <!-- Provide data for searching in the Settings app -->
         <!-- Temporarily disable search until it pass the SystemHealth's review -->

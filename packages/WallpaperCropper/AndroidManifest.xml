@@ -16,14 +16,14 @@
  * limitations under the License.
  */
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
         package="com.android.wallpapercropper" >
         <uses-permission android:name="android.permission.SET_WALLPAPER" />
         <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS" />
 
         <application
             android:requiredForAllUsers="true"
-            android:largeHeap="true">
+            android:largeHeap="true" android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
 
         <activity
             android:name="WallpaperCropActivity"

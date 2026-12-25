@@ -15,7 +15,7 @@
 ** limitations under the License.
 -->
 
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.android.sharedstoragebackup" >
 
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -24,7 +24,7 @@
 
     <application android:allowClearUserData="false"
                  android:permission="android.permission.CONFIRM_FULL_BACKUP"
-                 android:backupAgent="SharedStorageAgent" >
+                 android:backupAgent="SharedStorageAgent" android:icon="@mipmap/hiru_ic_launcher" tools:replace="android:icon">
 
         <service android:name=".ObbBackupService"
                  android:enabled="true"
